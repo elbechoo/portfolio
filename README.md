@@ -1,16 +1,16 @@
-# React + Vite
+# Hachem Zenati — portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**FR** · Site personnel : marketing digital et data à Sfax. Projets, services pour les commerces, parcours et contact.
+**EN** · Personal site: digital marketing and data in Sfax. Projects, services for local businesses, background and contact.
 
-Currently, two official plugins are available:
+En ligne / Live: https://elbechoo.github.io/portfolio/ (FR) · https://elbechoo.github.io/portfolio/en/ (EN)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Structure
+- `index.html`, `en/index.html` : pages générées par `build.py` à partir de `content.py` (textes FR et EN).
+- `assets/` : styles, script (GSAP, ScrollTrigger, Lenis), polices Sofia Sans, images, CV.
+- `automation/contact-to-sheet.gs` : réception du formulaire de contact dans Google Sheets.
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Modifier un texte
+1. Éditer `content.py`.
+2. `python3 build.py`
+3. Commit et push : GitHub Pages publie automatiquement.
