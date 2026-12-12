@@ -102,10 +102,10 @@
     const tl = gsap.timeline({ defaults: { ease: 'power4.out' }, delay: introDelay });
     tl.from('h1 .w>span', { yPercent: 110, duration: 1.1, stagger: .07 }, .35)
       .from('.lead,.hero-cta,.meta', { y: 24, opacity: 0, duration: .9, stagger: .1 }, .8)
-      .from('.sun', { scale: .4, opacity: 0, duration: 1.4, ease: 'expo.out' }, .3)
+      .from('.badge', { scale: 0, rotate: -90, duration: 1.1, ease: 'back.out(1.6)' }, 1.1)
       .from('.door', { y: 60, opacity: 0, duration: 1.2 }, .45)
       .from('.hs', { scale: 0, opacity: 0, duration: .5, stagger: .12, ease: 'back.out(2)' }, 1.3);
-    gsap.to('.sun', { yPercent: 30, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+    gsap.to('.badge', { yPercent: 60, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
 
     $$('.rv').forEach(el => gsap.to(el, { opacity: 1, y: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 86%' } }));
     // Grands titres : révélation en diagonale

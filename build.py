@@ -110,13 +110,16 @@ def page(c, base):
     <h1 class="split">{e(c["h1"])}</h1>
     <p class="lead">{e(c["lead"])}</p>
     <div class="hero-cta">
-      <a class="btn btn-ochre" href="{LINKS["wa"]}" target="_blank" rel="noopener">{ICON["wa"]}{e(c["cta_wa"])}</a>
+      <a class="btn btn-accent" href="{LINKS["wa"]}" target="_blank" rel="noopener">{ICON["wa"]}{e(c["cta_wa"])}</a>
       <a class="btn btn-line" href="#projets">{e(c["cta_work"])}{ICON["arrow"]}</a>
     </div>
     <p class="meta"><span class="dot" aria-hidden="true"></span>{e(c["meta"])}</p>
   </div>
   <div class="hero-art">
-    <div class="sun" aria-hidden="true"></div>
+    <a class="badge" href="#contact" aria-label="{e(c["ct_title"])}">
+      <svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="ring" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0"/></defs>
+      <text><textPath href="#ring" textLength="274" lengthAdjust="spacing">{"OUVERT AUX PROJETS · SFAX · " if c["lang"]=="fr" else "OPEN TO PROJECTS · SFAX · "}{"OUVERT AUX PROJETS · SFAX ·" if c["lang"]=="fr" else "OPEN TO PROJECTS · SFAX ·"}</textPath></text></svg>
+      <span aria-hidden="true">↗</span></a>
     <div class="door">
       <img src="{base}assets/img/porte-sfax.webp" alt="" width="818" height="983" fetchpriority="high">
       {hot}
@@ -146,7 +149,7 @@ def page(c, base):
     <p>{e(c["srv_lead"])}</p>
   </div>
   <ul class="srv">{srv}</ul>
-  <div class="srv-cta rv"><a class="btn btn-ochre" href="#contact" data-topic="0">{e(c["srv_cta"])}{ICON["arrow"]}</a></div>
+  <div class="srv-cta rv"><a class="btn btn-accent" href="#contact" data-topic="0">{e(c["srv_cta"])}{ICON["arrow"]}</a></div>
 </section>
 
 <section class="path" id="parcours">
