@@ -171,7 +171,7 @@
       const dpr = Math.min(devicePixelRatio || 1, 2), r = cv.getBoundingClientRect();
       W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       G = wide()
-        ? { cx: W * .66, hw: Math.min(W * .17, 270), top: H * .26, mid: H * .5, low: H * .64, neck: H * .74, nw: 9, stem: H * .79, pile: H * .93 }
+        ? { cx: W * .7, hw: Math.min(W * .15, 250), top: H * .26, mid: H * .5, low: H * .64, neck: H * .74, nw: 9, stem: H * .79, pile: H * .93 }
         : { cx: W * .5, hw: W * .36, top: H * .1, mid: H * .42, low: H * .58, neck: H * .7, nw: 7, stem: H * .76, pile: H * .97 };
       S.forEach(placeSq);
       if (wide()) [G.top, G.mid, G.neck].forEach((y, i) => { const s = sts[i]; if (!s) return; s.style.top = (y - 10) + 'px'; s.style.left = (G.cx + half(y) + 40) + 'px'; s.style.right = 'auto'; });

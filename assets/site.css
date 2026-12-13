@@ -322,3 +322,4 @@ h1,.big,.case-num,.card-num,.proof b,.case h3,.card h3,.srv h3,.hs-card b,.foot-
 .case-num em{display:block;margin-top:6px}
 .case-num b{display:inline-block;line-height:.86}
 @media(max-width:900px){.hero h1{font-size:clamp(40px,10.4vw,80px)}.hero h1 .l1{font-stretch:96%}}
+@media(min-width:901px){.hero h1{font-size:clamp(48px,4.6vw,92px)}.hero h1 .l1{font-stretch:104%}.hero-txt>h1{max-width:none}}
