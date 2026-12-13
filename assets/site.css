@@ -447,9 +447,42 @@ body{background:#fff}
 .form input,.form select,.form textarea{background:#F3F3F0}
 /* titres qui se mélangent */
 .scr-ch{display:inline-block}
-/* mode nuit */
-html[data-theme=dark]{filter:invert(1) hue-rotate(180deg);background:#fff}
-html[data-theme=dark] img,html[data-theme=dark] picture,html[data-theme=dark] .render{filter:invert(1) hue-rotate(180deg)}
+/* mode nuit : vrai thème sombre */
+html[data-theme=dark]{color-scheme:dark;background:#0B0B0B}
+html[data-theme=dark] body{background:#0B0B0B;color:#EDEDE8}
+html[data-theme=dark] :is(.hero,.manif,.shop,.statement,.work,.path,.contact){background:#0B0B0B;color:#EDEDE8}
+html[data-theme=dark] :is(.hero,.manif,.shop,.statement,.work,.path,.contact) :is(h1,h2,h3,h4,dt,dd,a,li,label,.big,.huge,.pp-price b,.pp-price em,.item-row h3,.item-row b,.tl h4,.role){color:inherit}
+html[data-theme=dark] :is(.c-sub,.item p,.statement p,.pp-lab,.hero .meta,.hero .lead,.pp-did,.feat-did,.tl p,.tl .when,.head p,.direct a span,.certs small,.f-status,.form .ck,.cats button,.ct-l>p,.manif-lab,.c-lab){color:#A8A8A2}
+html[data-theme=dark] .cats button.on,html[data-theme=dark] .cats button:hover{color:#fff;border-bottom-color:#fff}
+html[data-theme=dark] :is(.hero-row,.pp,.drop,.feat-tag,.sub){border-color:#EDEDE8}
+html[data-theme=dark] :is(.spec div,.tl li,.tools div,.certs li,.direct a,.pp-lab,.edu li){border-color:#2A2A28}
+html[data-theme=dark] .hero h1 .l2>span,html[data-theme=dark] .item:first-child .item-row b{color:#000}
+html[data-theme=dark] .hero .hello{color:#EDEDE8}
+html[data-theme=dark] .hero .caret{background:#EDEDE8}
+html[data-theme=dark] .btn-ink{background:#EDEDE8;color:#000}
+html[data-theme=dark] .btn-line,html[data-theme=dark] .hero .btn-line{border-color:#EDEDE8;color:#EDEDE8}
+html[data-theme=dark] .btn-line:hover,html[data-theme=dark] .hero .btn-line:hover{background:#EDEDE8;color:#000}
+html[data-theme=dark] .top,html[data-theme=dark] .top.solid{color:#EDEDE8}
+html[data-theme=dark] .top.solid{background:rgba(11,11,11,.9);box-shadow:0 1px 0 #2A2A28}
+html[data-theme=dark] .top .btn-ink{background:var(--sig);color:#000}
+html[data-theme=dark] .lang{border-color:#444}
+html[data-theme=dark] .mark{color:#EDEDE8}
+html[data-theme=dark] .nav a::after,html[data-theme=dark] .progress i{background:var(--sig)}
+html[data-theme=dark] .sizes li{border-color:#EDEDE8}
+html[data-theme=dark] .sizes li:first-child{background:#EDEDE8;color:#000}
+html[data-theme=dark] .stack li{background:transparent;border-color:#3A3A38;color:#DDD}
+html[data-theme=dark] .pp-c img,html[data-theme=dark] .item-img{border-color:#2A2A28;background:#161616}
+html[data-theme=dark] .pp-c .pp-c2{border-color:#0B0B0B}
+html[data-theme=dark] .badge.sm{background:#EDEDE8;color:#000}
+html[data-theme=dark] .lk,html[data-theme=dark] .certs a{color:#EDEDE8}
+html[data-theme=dark] .form{background:#141414;border-color:#EDEDE8;box-shadow:8px 8px 0 var(--sig)}
+html[data-theme=dark] .form input,html[data-theme=dark] .form select,html[data-theme=dark] .form textarea{background:#1E1E1E;color:#EDEDE8}
+html[data-theme=dark] .form input:focus,html[data-theme=dark] .form select:focus,html[data-theme=dark] .form textarea:focus{background:#262626;border-color:var(--sig)}
+html[data-theme=dark] :is(.rotation,.banner,.services,.feat-dark,.foot){background:#000}
+html[data-theme=dark] .rotation .prod-img{border-color:#2A2A28}
+html[data-theme=dark] .frame-in{box-shadow:0 0 0 1px #2A2A28}
+html[data-theme=dark] .theme{background:var(--sig);color:#000;border-color:var(--sig)}
+html[data-theme=dark] ::selection{background:var(--sig);color:#000}
 .frame .badge{left:28px;top:28px}
 @media(max-width:900px){.frame .badge{left:auto;right:16px;top:16px}}
 .rotation .prods{scroll-padding-inline-start:max(var(--pad),calc((100vw - var(--max))/2 + var(--pad)))}
@@ -537,3 +570,6 @@ html[data-theme=dark] img,html[data-theme=dark] picture,html[data-theme=dark] .r
 .rotation .prod{flex:0 0 clamp(300px,30vw,400px);scroll-snap-align:center;transition:transform .5s cubic-bezier(.2,.7,.2,1),opacity .5s;transform:scale(.86);opacity:.45}
 .rotation .prod.active{transform:none;opacity:1}
 .rotation .rot-ctl{justify-content:center;margin-top:34px}
+html[data-theme=dark] :is(.hero,.manif,.shop,.statement,.work,.path,.contact) :is(.btn-ink,.btn-accent,.frame .badge,.item-add,.badge.sm){color:#000}
+html[data-theme=dark] :is(.hero,.manif,.shop,.statement,.work,.path,.contact) .btn-ink:hover{background:var(--sig)}
+html[data-theme=dark] .frame .badge:hover{color:var(--sig)}
