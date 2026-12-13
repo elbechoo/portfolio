@@ -28,7 +28,7 @@
   const onScroll = () => {
     const y = scrollY, h = document.documentElement.scrollHeight - innerHeight;
     top.classList.toggle('solid', y > 30);
-    const dark = $$('.hero,.services,.foot,.feat-dark').some(s => { const r = s.getBoundingClientRect(); return r.top <= 36 && r.bottom > 36; });
+    const dark = $$('.rotation,.services,.foot,.feat-dark').some(s => { const r = s.getBoundingClientRect(); return r.top <= 36 && r.bottom > 36; });
     top.classList.toggle('dark', dark);
     if (bar) bar.style.height = (h > 0 ? (y / h) * 100 : 0) + '%';
   };
@@ -92,9 +92,10 @@
     gsap.registerPlugin(ScrollTrigger);
     const tl = gsap.timeline({ defaults: { ease: 'power4.out' }, delay: introDelay });
     tl.from('h1 .l>span', { yPercent: 110, duration: 1.1, stagger: .1 }, .35)
-      .from('.lead,.hero-cta,.meta', { y: 24, opacity: 0, duration: .9, stagger: .1 }, .8)
-      .from('.st', { x: 20, opacity: 0, duration: .8, stagger: .12 }, 1)
-      .from('.hint', { opacity: 0, duration: .8 }, 1.6);
+      .from('.hero-row>*', { y: 24, opacity: 0, duration: .9, stagger: .1 }, .7)
+      .fromTo('.frame-in', { y: 80, opacity: 0, rotateX: 12 }, { y: 0, opacity: 1, rotateX: 0, duration: 1.3, ease: 'expo.out' }, .6)
+      .from('.frame .badge', { scale: 0, rotate: -120, duration: 1, ease: 'back.out(1.6)' }, 1.2)
+      .from('.frame .hs', { scale: 0, duration: .5, stagger: .12, ease: 'back.out(2)' }, 1.4);
 
     $$('.rv').forEach(el => gsap.to(el, { opacity: 1, y: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 86%' } }));
     // Grands titres : révélation en diagonale
@@ -246,5 +247,44 @@
     const start = () => { if (!run) { run = true; last = 0; requestAnimationFrame(loop); } };
     new IntersectionObserver(([en]) => { if (en.isIntersecting && !document.hidden) start(); else run = false; }).observe(hero);
     document.addEventListener('visibilitychange', () => { if (document.hidden) run = false; else if (hero.getBoundingClientRect().bottom > 0) start(); });
+  }
+
+  // Mode jour / nuit
+  const themeBtn = $('.theme');
+  const setTheme = t => { if (t === 'dark') root.setAttribute('data-theme', 'dark'); else root.removeAttribute('data-theme'); if (themeBtn) themeBtn.setAttribute('aria-pressed', String(t === 'dark')); try { localStorage.setItem('hz-theme', t); } catch {} };
+  try { if (localStorage.getItem('hz-theme') === 'dark') setTheme('dark'); } catch {}
+  themeBtn && themeBtn.addEventListener('click', () => setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'));
+
+  // Titres dont les lettres se mélangent avant de se poser
+  const GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&';
+  const scramble = el => {
+    const nodes = []; const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement.closest('sup') ? 2 : 1 });
+    while (w.nextNode()) if (w.currentNode.nodeValue.trim()) nodes.push([w.currentNode, w.currentNode.nodeValue]);
+    let f = 0; const total = 22;
+    const tick = () => { f++; nodes.forEach(([n, txt]) => { const keep = Math.floor(txt.length * f / total); n.nodeValue = txt.split('').map((ch, i) => i < keep || ch === ' ' ? ch : GLYPHS[(Math.random() * GLYPHS.length) | 0]).join(''); }); if (f < total) requestAnimationFrame(tick); else nodes.forEach(([n, txt]) => n.nodeValue = txt); };
+    tick();
+  };
+  if (!reduce) {
+    const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { io.unobserve(en.target); setTimeout(() => scramble(en.target), en.target.tagName === 'H1' ? 400 : 100); } }), { threshold: .4 });
+    $$('.scr, .big, .feat h3').forEach(el => io.observe(el));
+  }
+
+  // Image d'accueil qui s'incline avec la souris
+  const frame = $('.frame'), fin = $('.frame-in');
+  if (frame && fin && hasGsap && !reduce && matchMedia('(pointer:fine)').matches) {
+    frame.addEventListener('pointermove', e => { const r = frame.getBoundingClientRect(), dx = (e.clientX - r.left) / r.width - .5, dy = (e.clientY - r.top) / r.height - .5; gsap.to(fin, { rotateY: dx * 6, rotateX: -dy * 6, duration: .6, ease: 'power3.out', overwrite: 'auto' }); });
+    frame.addEventListener('pointerleave', () => gsap.to(fin, { rotateY: 0, rotateX: 0, duration: .8, ease: 'power3.out' }));
+  }
+
+  // Carrousel « En rotation »
+  const track = $('.rotation .prods'), cnt = $('.rot-count');
+  if (track) {
+    const cards = $$('.prod', track), n = cards.length;
+    const step = () => cards[0].getBoundingClientRect().width + 22;
+    $('.rot-next')?.addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
+    $('.rot-prev')?.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
+    track.addEventListener('scroll', () => { const i = Math.min(n, Math.round(track.scrollLeft / step()) + 1); if (cnt) cnt.textContent = String(i).padStart(2, '0') + ' / ' + String(n).padStart(2, '0'); }, { passive: true });
+    track.addEventListener('keydown', e => { if (e.key === 'ArrowRight') track.scrollBy({ left: step(), behavior: 'smooth' }); if (e.key === 'ArrowLeft') track.scrollBy({ left: -step(), behavior: 'smooth' }); });
+    track.tabIndex = 0;
   }
 })();

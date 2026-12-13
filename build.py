@@ -14,8 +14,8 @@ MARK = ('<svg class="mark" viewBox="0 0 118 70" aria-hidden="true">'
         '<rect class="drop" x="77" y="61" width="8" height="8" fill="#FFE500"/></svg>')
 
 HERO = {
- "fr": {"lines": ["Je transforme", "vos chiffres", "en clients."], "stages": ["visites", "prospects", "clients"], "hint": "Cliquez dans l’entonnoir pour envoyer du trafic."},
- "en": {"lines": ["I turn your", "numbers into", "customers."], "stages": ["visits", "leads", "customers"], "hint": "Click the funnel to send it traffic."},
+ "fr": {"lines": ["Je transforme vos chiffres", "en clients."], "hot": [("1 284", "visites qui arrivent"), ("86", "deviennent des prospects"), ("12", "deviennent des clients")], "cap": ["Fig. 01", "Votre entonnoir, en vrai"], "badge": "OUVERT AUX PROJETS · SFAX · "},
+ "en": {"lines": ["I turn your numbers", "into customers."], "hot": [("1,284", "visits coming in"), ("86", "become leads"), ("12", "become customers")], "cap": ["Fig. 01", "Your funnel, for real"], "badge": "OPEN TO PROJECTS · SFAX · "},
 }
 
 ICON = {
@@ -32,10 +32,7 @@ def page(c, base):
     other = "en/" if c["lang"] == "fr" else "../"
     H = HERO[c["lang"]]
     f = c["form"]
-    hot = "".join(f'''<div class="hs" style="--x:{x}%;--y:{y}%">
-      <button type="button" class="hs-btn" aria-expanded="false" aria-controls="hs{i}"><span class="sr">{e(c["hot_label"])}</span></button>
-      <div class="hs-card" id="hs{i}" role="note"><b>{e(n)}</b><span>{e(t)}</span></div></div>'''
-      for i, ((n, t), (x, y)) in enumerate(zip(c["hotspots"], [(30, 38), (66, 60), (44, 82)])))
+    hot = "".join(f'''<div class="hs" style="--x:{x}%;--y:{y}%"><button type="button" class="hs-btn" aria-expanded="false" aria-controls="hs{i}"><span class="sr">{e(c["hot_label"])}</span></button><div class="hs-card" id="hs{i}" role="note"><b>{e(n)}</b><span>{e(t)}</span></div></div>''' for i, ((n, t), (x, y)) in enumerate(zip(H["hot"], [(71, 12), (75, 31), (73, 86)])))
     proof = "".join(f'<li><b class="count" data-to="{e(n)}">{e(n)}</b><span>{e(t)}</span></li>' for n, t in c["proof"])
     mk = ""
     for i, p in enumerate(c["marketing"]):
@@ -99,7 +96,7 @@ def page(c, base):
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{SITE}assets/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="{base}assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="{base}assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{base}assets/site.css?v={VER}">
@@ -114,6 +111,7 @@ def page(c, base):
   <a class="brand" href="#top" aria-label="Hachem Zenati">{MARK}<span>Hachem Zenati</span></a>
   <nav class="nav" aria-label="Sections">{nav}</nav>
   <div class="top-r">
+    <button type="button" class="theme" aria-label="{'Mode nuit' if c["lang"] == "fr" else 'Night mode'}" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 10.2A6 6 0 0 1 5.8 2.5a6 6 0 1 0 7.7 7.7Z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
     <a class="lang" href="{other}" hreflang="{c["other"]}" lang="{c["other"]}">{c["other_label"]}</a>
     <a class="btn btn-ink btn-sm" href="#contact">{e(c["start"])}</a>
   </div>
@@ -121,19 +119,26 @@ def page(c, base):
 
 <main id="main">
 <section class="hero" id="top">
-  <canvas class="funnel" aria-hidden="true"></canvas>
-  <div class="hero-txt">
+  <div class="hero-head">
     <p class="hello"><span class="type" data-text="{e(c["hello"])}">{e(c["hello"])}</span><i class="caret" aria-hidden="true"></i></p>
-    <h1 aria-label="{e(c["h1"])}">{"".join(f'<span class="l l{i+1}" aria-hidden="true"><span>{e(t)}</span></span>' for i, t in enumerate(H["lines"]))}</h1>
+    <h1 class="scr" aria-label="{e(c["h1"])}">{"".join(f'<span class="l l{i+1}" aria-hidden="true"><span>{e(t)}</span></span>' for i, t in enumerate(H["lines"]))}</h1>
+  </div>
+  <div class="hero-row">
     <p class="lead">{e(c["lead"])}</p>
     <div class="hero-cta">
-      <a class="btn btn-accent" href="{LINKS["wa"]}" target="_blank" rel="noopener">{ICON["wa"]}{e(c["cta_wa"])}</a>
+      <a class="btn btn-ink" href="{LINKS["wa"]}" target="_blank" rel="noopener">{ICON["wa"]}{e(c["cta_wa"])}</a>
       <a class="btn btn-line" href="#projets">{e(c["cta_work"])}{ICON["arrow"]}</a>
     </div>
     <p class="meta"><span class="dot" aria-hidden="true"></span>{e(c["meta"])}</p>
   </div>
-  <ol class="stages" aria-hidden="true">{"".join(f'<li class="st st{i+1}"><b data-k="{i}">0</b><span>{e(t)}</span></li>' for i, t in enumerate(H["stages"]))}</ol>
-  <p class="hint" aria-hidden="true">{e(H["hint"])}</p>
+  <figure class="frame">
+    <div class="frame-in">
+      <picture><source media="(max-width:700px)" srcset="{base}assets/img/entonnoir-m.webp"><img class="render" src="{base}assets/img/entonnoir.webp" alt="" width="1376" height="768" fetchpriority="high"></picture>
+      {hot}
+      <p class="frame-cap"><span>{e(H["cap"][0])}</span><span>{e(H["cap"][1])}</span></p>
+    </div>
+    <a class="badge" href="#contact" aria-label="{e(c["ct_title"])}"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="ring" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0"/></defs><text><textPath href="#ring" textLength="274" lengthAdjust="spacing">{e(H["badge"] * 2)}</textPath></text></svg><span aria-hidden="true">↗</span></a>
+  </figure>
 </section>
 
 <section class="proof" aria-label="Chiffres">
@@ -148,8 +153,10 @@ def page(c, base):
   <div class="drop rv"><span>Drop 01</span><h3>{e(c["mk_label"])}</h3><span>02</span></div>
 </section>
 {mk}
-<section class="work work-2" aria-label="{e(c["data_label"])}">
-  <div class="drop rv"><span>Drop 02</span><h3>{e(c["data_label"])}</h3><span>04</span></div>
+<section class="rotation" aria-label="{e(c["data_label"])}">
+  <div class="rot-head"><h2 class="big scr">{"En rotation." if c["lang"] == "fr" else "In rotation."}</h2>
+    <p>{e(c["data_label"])}<br><span>{"Mes projets data, pour mesurer ce que le marketing rapporte." if c["lang"] == "fr" else "My data projects, to measure what marketing brings in."}</span></p>
+    <div class="rot-ctl"><button type="button" class="rot-prev" aria-label="←">←</button><span class="rot-count">01 / 04</span><button type="button" class="rot-next" aria-label="→">→</button></div></div>
   <div class="prods">{data}
   </div>
 </section>
