@@ -5,6 +5,8 @@ from pathlib import Path
 from content import fr, en, LINKS, CERTS, ENDPOINT, SITE
 
 ROOT = Path(__file__).parent
+import hashlib
+VER = hashlib.md5((ROOT / "assets/site.css").read_bytes() + (ROOT / "assets/site.js").read_bytes()).hexdigest()[:8]
 
 MARK = ('<svg class="mark" viewBox="0 0 118 70" aria-hidden="true">'
         '<path fill="currentColor" d="M0 0h12v56H0zM32 0h12v56H32zM12 22h20v12H12z"/>'
@@ -97,7 +99,7 @@ def page(c, base):
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="{base}assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="{base}assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{base}assets/site.css">
+<link rel="stylesheet" href="{base}assets/site.css?v={VER}">
 <script>(function(d){{try{{if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;var s=sessionStorage;if(!s.getItem("hz")||s.getItem("hzSwap")){{d.classList.add("intro");setTimeout(function(){{d.classList.remove("intro")}},4500)}}}}catch(e){{}}}})(document.documentElement)</script>
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>
@@ -214,7 +216,7 @@ def page(c, base):
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
-<script src="{base}assets/site.js" defer></script>
+<script src="{base}assets/site.js?v={VER}" defer></script>
 </body>
 </html>
 '''
