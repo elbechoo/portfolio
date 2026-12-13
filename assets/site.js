@@ -28,7 +28,7 @@
   const onScroll = () => {
     const y = scrollY, h = document.documentElement.scrollHeight - innerHeight;
     top.classList.toggle('solid', y > 30);
-    const dark = $$('.hero,.services,.foot').some(s => { const r = s.getBoundingClientRect(); return r.top <= 36 && r.bottom > 36; });
+    const dark = $$('.hero,.services,.foot,.feat-dark').some(s => { const r = s.getBoundingClientRect(); return r.top <= 36 && r.bottom > 36; });
     top.classList.toggle('dark', dark);
     if (bar) bar.style.height = (h > 0 ? (y / h) * 100 : 0) + '%';
   };
@@ -101,14 +101,14 @@
     $$('.big').forEach(el => gsap.fromTo(el, { clipPath: 'polygon(0% 0%, 0% 0%, -25% 100%, -25% 100%)' },
       { clipPath: 'polygon(0% 0%, 125% 0%, 100% 100%, -25% 100%)', duration: 1.2, ease: 'power3.inOut', scrollTrigger: { trigger: el, start: 'top 85%' } }));
     // Images de projet : s'ouvrent depuis une petite boîte
-    $$('.case-media .m1').forEach(el => gsap.fromTo(el, { clipPath: 'inset(22% 30% 22% 30% round 14px)', scale: 1.06 },
+    $$('.feat-media .m1').forEach(el => gsap.fromTo(el, { clipPath: 'inset(22% 30% 22% 30% round 14px)', scale: 1.06 },
       { clipPath: 'inset(0% 0% 0% 0% round 14px)', scale: 1, ease: 'none', scrollTrigger: { trigger: el, start: 'top 92%', end: 'top 45%', scrub: .6 } }));
     // Images et cartes qui se plient selon la vitesse de défilement
     if (lenis) {
-      const bend = $$('.case-media img,.card').map(el => gsap.quickTo(el, 'skewY', { duration: .5, ease: 'power3.out' }));
+      const bend = $$('.feat-media img,.prod-img').map(el => gsap.quickTo(el, 'skewY', { duration: .5, ease: 'power3.out' }));
       lenis.on('scroll', ({ velocity }) => { const k = gsap.utils.clamp(-3.5, 3.5, velocity * -.12); bend.forEach(f => f(k)); });
     }
-    $$('.case-media .m2').forEach(el => gsap.fromTo(el, { yPercent: 18 }, { yPercent: -12, ease: 'none', scrollTrigger: { trigger: el.closest('.case'), start: 'top bottom', end: 'bottom top', scrub: true } }));
+    $$('.feat-media .m2').forEach(el => gsap.fromTo(el, { yPercent: 18 }, { yPercent: -12, ease: 'none', scrollTrigger: { trigger: el.closest('.feat'), start: 'top bottom', end: 'bottom top', scrub: true } }));
     counters.forEach(c => ScrollTrigger.create({ trigger: c.el, start: 'top 90%', once: true, onEnter: () => run(c) }));
     gsap.from('.foot-name', { xPercent: -8, ease: 'none', scrollTrigger: { trigger: '.foot', start: 'top bottom', end: 'bottom bottom', scrub: true } });
   }

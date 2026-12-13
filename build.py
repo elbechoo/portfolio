@@ -39,34 +39,37 @@ def page(c, base):
     proof = "".join(f'<li><b class="count" data-to="{e(n)}">{e(n)}</b><span>{e(t)}</span></li>' for n, t in c["proof"])
     mk = ""
     for i, p in enumerate(c["marketing"]):
+        mono = lambda n: n.replace(".webp", "-mono.webp")
         mk += f'''
-    <article class="case rv{' flip' if i % 2 else ''}">
-      <div class="case-num"><b class="count" data-to="{e(p["num"])}">{e(p["num"])}</b><em>{e(p["unit"])}</em><span>{e(p["numlab"])}</span></div>
-      <div class="case-body">
-        <p class="case-year">{e(p["year"])}</p>
-        <h3>{e(p["name"])}</h3>
-        <dl class="steps">
-          <dt>{e(c["steps"][0])}</dt><dd class="q">{e(p["q"])}</dd>
-          <dt>{e(c["steps"][1])}</dt><dd>{e(p["did"])}</dd>
-          <dt>{e(c["steps"][2])}</dt><dd><ul class="out">{chips(p["out"])}</ul></dd>
-        </dl>
-        <ul class="stack">{chips(p["stack"])}</ul>
-        <div class="case-links">{links(c, p["links"], "btn btn-line")}</div>
+    <article class="feat{' feat-dark' if i == 0 else ''}">
+      <div class="feat-in">
+        <div class="feat-txt rv">
+          <p class="feat-tag"><span>M.0{i+1}</span><span>{e(p["year"])}</span></p>
+          <h3>{e(p["name"])}</h3>
+          <p class="feat-q">{e(p["q"])}</p>
+          <p class="feat-did">{e(p["did"])}</p>
+          <div class="feat-price"><b class="count" data-to="{e(p["num"])}">{e(p["num"])}</b><em>{e(p["unit"])}</em><span>{e(p["numlab"])}</span></div>
+          <dl class="spec">{"".join(f'<div><dt>{e(c["steps"][2]) if k == 0 else ""}</dt><dd>{e(o)}</dd></div>' for k, o in enumerate(p["out"]))}</dl>
+          <ul class="stack">{chips(p["stack"])}</ul>
+          <div class="case-links">{links(c, p["links"], "btn " + ("btn-accent" if i == 0 else "btn-ink"))}</div>
+        </div>
+        <figure class="feat-media">
+          <img class="m1" src="{base}assets/img/{mono(p["img"])}" alt="{e(p["alt"])}" loading="lazy" decoding="async" width="1200" height="760">
+          <img class="m2" src="{base}assets/img/{mono(p["img2"])}" alt="" loading="lazy" decoding="async" width="800" height="420">
+        </figure>
       </div>
-      <figure class="case-media">
-        <img class="m1" src="{base}assets/img/{p["img"]}" alt="{e(p["alt"])}" loading="lazy" decoding="async" width="1200" height="760">
-        <img class="m2" src="{base}assets/img/{p["img2"]}" alt="" loading="lazy" decoding="async" width="800" height="420">
-      </figure>
     </article>'''
+    covers = ["retail", "churn", "inet", "f1"]
     data = "".join(f'''
-      <article class="card rv">
-        <p class="card-num"><b>{e(p["num"])}</b><span>{e(p["numlab"])}</span></p>
-        <h3>{e(p["name"])}</h3>
-        <p class="card-q">{e(p["q"])}</p>
-        <p>{e(p["body"])}</p>
+      <article class="prod rv">
+        <div class="prod-img"><img src="{base}assets/img/cover-{covers[k]}.webp" alt="" loading="lazy" decoding="async" width="1200" height="900"></div>
+        <div class="prod-row"><h3>{e(p["name"])}</h3><b>{e(p["num"])}</b></div>
+        <p class="prod-meta"><span>D.0{k+1}</span><span>{e(p["numlab"])}</span></p>
+        <p class="prod-q">{e(p["q"])}</p>
+        <p class="prod-body">{e(p["body"])}</p>
         <ul class="stack">{chips(p["stack"])}</ul>
         <div class="card-links">{links(c, p["links"])}</div>
-      </article>''' for p in c["data"])
+      </article>''' for k, p in enumerate(c["data"]))
     srv = "".join(f'<li class="rv"><h3>{e(t)}</h3><p>{e(d)}</p></li>' for t, d, _ in c["services"])
     jobs = "".join(f'<li class="rv"><span class="when">{e(w)}</span><div><h4>{e(o)}</h4><p class="role">{e(r)}</p><p>{e(n)}</p></div></li>' for w, o, r, n in c["jobs"])
     edu = "".join(f'<li><span class="when">{e(w)}</span><div><h4>{e(r)}</h4><p>{e(o)}</p></div></li>' for w, o, r in c["edu"])
@@ -139,13 +142,15 @@ def page(c, base):
 
 <section class="work" id="projets">
   <div class="head rv">
-    <h2 class="big">{e(c["work_title"])}</h2>
+    <h2 class="big">{e(c["work_title"])}<sup>06</sup></h2>
     <p>{e(c["work_lead"])}</p>
   </div>
-  <h3 class="sub rv">{e(c["mk_label"])}</h3>
-  {mk}
-  <h3 class="sub rv">{e(c["data_label"])}</h3>
-  <div class="cards">{data}
+  <div class="drop rv"><span>Drop 01</span><h3>{e(c["mk_label"])}</h3><span>02</span></div>
+</section>
+{mk}
+<section class="work work-2" aria-label="{e(c["data_label"])}">
+  <div class="drop rv"><span>Drop 02</span><h3>{e(c["data_label"])}</h3><span>04</span></div>
+  <div class="prods">{data}
   </div>
 </section>
 
