@@ -6,6 +6,16 @@ from content import fr, en, LINKS, CERTS, ENDPOINT, SITE
 
 ROOT = Path(__file__).parent
 
+MARK = ('<svg class="mark" viewBox="0 0 118 70" aria-hidden="true">'
+        '<path fill="currentColor" d="M0 0h12v56H0zM32 0h12v56H32zM12 22h20v12H12z"/>'
+        '<path fill="currentColor" d="M52 0h64v12L72 44h32v12H58V44l44-32H52z"/>'
+        '<rect class="drop" x="77" y="61" width="8" height="8" fill="#FFE500"/></svg>')
+
+HERO = {
+ "fr": {"lines": ["Je transforme", "vos chiffres", "en clients."], "stages": ["visites", "prospects", "clients"], "hint": "Cliquez dans l’entonnoir pour envoyer du trafic."},
+ "en": {"lines": ["I turn your", "numbers into", "customers."], "stages": ["visits", "leads", "customers"], "hint": "Click the funnel to send it traffic."},
+}
+
 ICON = {
  "wa": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z" fill="currentColor"/></svg>',
  "arrow": '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -18,6 +28,7 @@ def chips(xs): return "".join(f"<li>{e(x)}</li>" for x in xs)
 
 def page(c, base):
     other = "en/" if c["lang"] == "fr" else "../"
+    H = HERO[c["lang"]]
     f = c["form"]
     hot = "".join(f'''<div class="hs" style="--x:{x}%;--y:{y}%">
       <button type="button" class="hs-btn" aria-expanded="false" aria-controls="hs{i}"><span class="sr">{e(c["hot_label"])}</span></button>
@@ -83,19 +94,19 @@ def page(c, base):
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{SITE}assets/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#F6F3EC">
+<meta name="theme-color" content="#000000">
 <link rel="icon" href="{base}assets/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="{base}assets/fonts/sofia-sans-extra-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{base}assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{base}assets/site.css">
 <script>(function(d){{try{{if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;var s=sessionStorage;if(!s.getItem("hz")||s.getItem("hzSwap")){{d.classList.add("intro");setTimeout(function(){{d.classList.remove("intro")}},4500)}}}}catch(e){{}}}})(document.documentElement)</script>
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>
 <body>
-<div class="veil" aria-hidden="true"><i class="v1"></i><i class="v2"></i><i class="v3"></i><b>HZ<span>.</span></b></div>
+<div class="veil" aria-hidden="true"><i class="v1"></i><i class="v2"></i><i class="v3"></i><b>{MARK}</b></div>
 <a class="skip" href="#main">{e(c["skip"])}</a>
 <div class="progress" aria-hidden="true"><i></i></div>
 <header class="top">
-  <a class="brand" href="#top" aria-label="Hachem Zenati">Hachem Zenati<span>.</span></a>
+  <a class="brand" href="#top" aria-label="Hachem Zenati">{MARK}<span>Hachem Zenati</span></a>
   <nav class="nav" aria-label="Sections">{nav}</nav>
   <div class="top-r">
     <a class="lang" href="{other}" hreflang="{c["other"]}" lang="{c["other"]}">{c["other_label"]}</a>
@@ -105,9 +116,10 @@ def page(c, base):
 
 <main id="main">
 <section class="hero" id="top">
+  <canvas class="funnel" aria-hidden="true"></canvas>
   <div class="hero-txt">
     <p class="hello"><span class="type" data-text="{e(c["hello"])}">{e(c["hello"])}</span><i class="caret" aria-hidden="true"></i></p>
-    <h1 class="split">{e(c["h1"])}</h1>
+    <h1 aria-label="{e(c["h1"])}">{"".join(f'<span class="l l{i+1}" aria-hidden="true"><span>{e(t)}</span></span>' for i, t in enumerate(H["lines"]))}</h1>
     <p class="lead">{e(c["lead"])}</p>
     <div class="hero-cta">
       <a class="btn btn-accent" href="{LINKS["wa"]}" target="_blank" rel="noopener">{ICON["wa"]}{e(c["cta_wa"])}</a>
@@ -115,16 +127,8 @@ def page(c, base):
     </div>
     <p class="meta"><span class="dot" aria-hidden="true"></span>{e(c["meta"])}</p>
   </div>
-  <div class="hero-art">
-    <a class="badge" href="#contact" aria-label="{e(c["ct_title"])}">
-      <svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="ring" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0"/></defs>
-      <text><textPath href="#ring" textLength="274" lengthAdjust="spacing">{"OUVERT AUX PROJETS · SFAX · " if c["lang"]=="fr" else "OPEN TO PROJECTS · SFAX · "}{"OUVERT AUX PROJETS · SFAX ·" if c["lang"]=="fr" else "OPEN TO PROJECTS · SFAX ·"}</textPath></text></svg>
-      <span aria-hidden="true">↗</span></a>
-    <div class="door">
-      <img src="{base}assets/img/porte-sfax.webp" alt="" width="818" height="983" fetchpriority="high">
-      {hot}
-    </div>
-  </div>
+  <ol class="stages" aria-hidden="true">{"".join(f'<li class="st st{i+1}"><b data-k="{i}">0</b><span>{e(t)}</span></li>' for i, t in enumerate(H["stages"]))}</ol>
+  <p class="hint" aria-hidden="true">{e(H["hint"])}</p>
 </section>
 
 <section class="proof" aria-label="Chiffres">

@@ -23,12 +23,15 @@ REPO = {
     "churn": "https://github.com/elbechoo/telco-customer-churn-analysis",
 }
 CERTS = [
-    ("AWS Certified AI Practitioner", "Amazon Web Services", "", None),
+    ("Digital Marketing", "Illinois Tech", "2026", "https://coursera.org/verify/VKQGKMKT8DO2"),
+    ("Digital Marketing & Growth Hacking", "IBM", "2026", "https://coursera.org/verify/ZT3VG6YL4VP9"),
+    ("Strategic Business Analytics", "ESSEC Business School", "2026", "https://coursera.org/verify/specialization/P71IQ0QD897X"),
+    ("Inside LVMH", "LVMH", "2026", "https://drive.google.com/file/d/1xMlp3oTBfyeF_Fl9hx_sY9ox66pY4uJA/view"),
+    ("IELTS Academic, B2", "British Council / IDP", "2026", "https://drive.google.com/file/d/1aUcVgsOr1BA5okuxbnx3YvmUnF5HyFiy/view"),
+    ("Getting Started with Deep Learning", "NVIDIA", "2026", "https://drive.google.com/file/d/1FAm5p00UZQYjweFK24o1hGD7YyyjhI5s/view"),
+    ("AWS AI Practitioner", "Amazon Web Services", "2025", "https://drive.google.com/file/d/14M_gvy2Eg_qEXWq8JfxeVMp5GNLGrlF4/view"),
     ("Data Analysis with Python", "IBM", "2025", "https://drive.google.com/file/d/1PPZ1-zltXWr5yNmbObTbMmnUs510vaWP/view"),
     ("Advanced SQL", "Kaggle", "2025", "https://drive.google.com/file/d/1MrmKnVIVe93DGIX9cLZ9U0YRE8OctNbc/view"),
-    ("IELTS Academic", "British Council / IDP", "2026", "https://drive.google.com/file/d/1aUcVgsOr1BA5okuxbnx3YvmUnF5HyFiy/view"),
-    ("Getting Started with Deep Learning", "NVIDIA", "2026", "https://drive.google.com/file/d/1FAm5p00UZQYjweFK24o1hGD7YyyjhI5s/view"),
-    ("Inside LVMH", "LVMH", "2026", "https://drive.google.com/file/d/1xMlp3oTBfyeF_Fl9hx_sY9ox66pY4uJA/view"),
 ]
 
 fr = {
@@ -79,7 +82,7 @@ fr = {
   "data": [
     {"num": "1,07 M", "numlab": "transactions réelles", "name": "Retail Intelligence Platform",
      "q": "D'où vient le chiffre d'affaires, et quels clients faut-il retenir ?",
-     "body": "Entrepôt dbt en schéma Kimball, segmentation RFM et K-Means, modèle Power BI versionné en TMDL. Chiffre d'affaires réconcilié au centime.",
+     "body": "Entrepôt dbt en schéma Kimball, segmentation RFM et K-Means, modèle Power BI versionné en TMDL. Chiffre d'affaires réconcilié au centime, 170 codes produits en doublon détectés et fusionnés.",
      "stack": ["dbt", "DuckDB", "Power BI"], "links": [("code", REPO["retail"])]},
     {"num": "0,84", "numlab": "ROC-AUC hors échantillon", "name": "Attrition télécom",
      "q": "Quels clients méritent une offre de rétention ?",
@@ -91,7 +94,7 @@ fr = {
      "stack": ["PostgreSQL", "dbt", "FastAPI", "Power BI"], "links": [("code", REPO["inet"])]},
     {"num": "26 313", "numlab": "résultats de course", "name": "Apex Data, Formule 1",
      "q": "Qui sont les meilleurs pilotes, une fois la voiture mise de côté ?",
-     "body": "Entrepôt dbt sur toutes les courses depuis 1950 et modèle de Bradley-Terry. Mis à jour et publié automatiquement après chaque course.",
+     "body": "26 313 résultats depuis 1950, 18 modèles dbt et 100 tests au vert, modèle de Bradley-Terry. Mis à jour et publié automatiquement après chaque course.",
      "stack": ["dbt", "DuckDB", "GitHub Actions"], "links": [("live", REPO["f1Live"]), ("code", REPO["f1"])]},
   ],
   "srv_title": "Pour les commerces",
@@ -105,9 +108,9 @@ fr = {
   "path_title": "Parcours",
   "jobs_label": "Expérience",
   "jobs": [
-    ("Oct. à nov. 2026", "Saiket Systems", "Stagiaire Business Analyst, à distance", "Scoring d'attrition et seuil d'offre fondé sur la valeur attendue. Modèle Power BI de 22 mesures DAX."),
-    ("Fév. à juin 2026", "Unilog", "Stagiaire Business Intelligence", "Plateforme analytique RH pour le client iNET, de la base de données aux rapports."),
-    ("Juin à juil. 2025", "BH Bank", "Stagiaire analyste SI", "Liasse mensuelle KPI, commentaires d'écarts pour la direction, classeurs de rapprochement Excel et SQL."),
+    ("Oct. à nov. 2026", "Saiket Systems", "Stagiaire Business Analyst, à distance", "Scoring du risque d'attrition de 7 043 clients télécom (ROC-AUC 0,84) et 810 k$ de revenu annuel à risque chiffrés, pour dimensionner une campagne de rétention ciblée. Modèle Power BI de 22 mesures DAX."),
+    ("Fév. à juin 2026", "Unilog", "Stagiaire Business Intelligence", "Plateforme analytique RH pour iNET. J'ai corrigé un calcul de congés qui ignorait les jours fériés tunisiens, avec un outil d'audit pour rembourser les salariés. Entrepôt Kimball sur PostgreSQL, 13 modèles dbt, API FastAPI, rapport Power BI de 5 pages."),
+    ("Juin à juil. 2025", "BH Bank", "Stagiaire analyste SI", "Liasse KPI et comptable mensuelle standardisée, analyse des écarts réel/budget commentée, classeurs de rapprochement Excel et SQL."),
   ],
   "edu_label": "Formation",
   "edu": [
@@ -118,7 +121,7 @@ fr = {
   "awards": [("2025", "IEEE RAS", "Compétition Pyrabot, 3e place"), ("2024", "IEEE", "Hackathon AfroTech Intelligence, 24 heures")],
   "tools_label": "Outils",
   "tools": [("Marketing", "Meta Ads, Google Analytics, Brevo, Semrush, Google Trends, Canva, CapCut"),
-            ("Data", "SQL, Power BI et DAX, Python et pandas, dbt, Excel, Google Sheets"),
+            ("Data", "Power BI et DAX, SQL et PostgreSQL, dbt, Python (pandas, scikit-learn), Tableau, Excel, GitHub Actions, Docker"),
             ("Langues", "Arabe, langue maternelle. Français, B2. Anglais, B2 (IELTS Academic).")],
   "certs_label": "Certificats",
   "cv": ("CV en français", "CV in English"),
@@ -185,7 +188,7 @@ en = {
   "data": [
     {"num": "1.07 M", "numlab": "real transactions", "name": "Retail Intelligence Platform",
      "q": "Where does the revenue come from, and which customers are worth keeping?",
-     "body": "A dbt warehouse with Kimball marts, RFM and K-Means segments, and a Power BI model versioned as TMDL. Revenue reconciled to the cent.",
+     "body": "A dbt warehouse with Kimball marts, RFM and K-Means segments, and a Power BI model versioned as TMDL. Revenue reconciled to the cent; 170 duplicate product codes found and merged.",
      "stack": ["dbt", "DuckDB", "Power BI"], "links": [("code", REPO["retail"])]},
     {"num": "0.84", "numlab": "ROC-AUC, out of fold", "name": "Telecom churn",
      "q": "Which customers deserve a retention offer?",
@@ -197,7 +200,7 @@ en = {
      "stack": ["PostgreSQL", "dbt", "FastAPI", "Power BI"], "links": [("code", REPO["inet"])]},
     {"num": "26,313", "numlab": "race results", "name": "Apex Data, Formula One",
      "q": "Who are the best drivers once you take the car out of the equation?",
-     "body": "A dbt warehouse over every race since 1950 and a Bradley-Terry model. Rebuilt and published automatically after every race.",
+     "body": "26,313 results since 1950, 18 dbt models with 100 passing tests, and a Bradley-Terry model. Rebuilt and published automatically after every race.",
      "stack": ["dbt", "DuckDB", "GitHub Actions"], "links": [("live", REPO["f1Live"]), ("code", REPO["f1"])]},
   ],
   "srv_title": "For businesses",
@@ -211,9 +214,9 @@ en = {
   "path_title": "Background",
   "jobs_label": "Experience",
   "jobs": [
-    ("Oct to Nov 2026", "Saiket Systems", "Business Analyst Intern, remote", "Churn scoring and an expected-value offer cutoff. Power BI model with 22 DAX measures."),
-    ("Feb to Jun 2026", "Unilog", "Business Intelligence Intern", "HR analytics platform for the client iNET, from database to reports."),
-    ("Jun to Jul 2025", "BH Bank", "IT Analyst Intern", "Monthly KPI pack, variance commentary for management, Excel and SQL reconciliation workbooks."),
+    ("Oct to Nov 2026", "Saiket Systems", "Business Analyst Intern, remote", "Churn-risk scoring for 7,043 telecom customers (ROC-AUC 0.84) and $810k of annual revenue at risk sized for a targeted retention campaign. Power BI model with 22 DAX measures."),
+    ("Feb to Jun 2026", "Unilog", "Business Intelligence Intern", "HR analytics platform for iNET. I fixed a leave calculation that ignored Tunisian public holidays and built an audit tool to refund over-charged employees. Kimball warehouse on PostgreSQL, 13 dbt models, FastAPI, 5-page Power BI report."),
+    ("Jun to Jul 2025", "BH Bank", "IT Analyst Intern", "Standardised the monthly KPI and accounting pack, commented actual-vs-budget variances, built Excel and SQL reconciliation workbooks."),
   ],
   "edu_label": "Education",
   "edu": [
@@ -224,7 +227,7 @@ en = {
   "awards": [("2025", "IEEE RAS", "Pyrabot competition, 3rd place"), ("2024", "IEEE", "AfroTech Intelligence Hackathon, 24 hours")],
   "tools_label": "Tools",
   "tools": [("Marketing", "Meta Ads, Google Analytics, Brevo, Semrush, Google Trends, Canva, CapCut"),
-            ("Data", "SQL, Power BI and DAX, Python and pandas, dbt, Excel, Google Sheets"),
+            ("Data", "Power BI and DAX, SQL and PostgreSQL, dbt, Python (pandas, scikit-learn), Tableau, Excel, GitHub Actions, Docker"),
             ("Languages", "Arabic, native. French, B2. English, B2 (IELTS Academic).")],
   "certs_label": "Certificates",
   "cv": ("CV en français", "CV in English"),

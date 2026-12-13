@@ -28,13 +28,13 @@
   const onScroll = () => {
     const y = scrollY, h = document.documentElement.scrollHeight - innerHeight;
     top.classList.toggle('solid', y > 30);
+    const dark = $$('.hero,.services,.foot').some(s => { const r = s.getBoundingClientRect(); return r.top <= 36 && r.bottom > 36; });
+    top.classList.toggle('dark', dark);
     if (bar) bar.style.height = (h > 0 ? (y / h) * 100 : 0) + '%';
   };
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
   // Titre découpé en mots
-  const h1 = $('h1.split');
-  if (h1) h1.innerHTML = h1.textContent.trim().split(/\s+/).map(w => `<span class="w"><span>${w}</span></span>`).join(' ');
 
   // Texte qui se tape
   const type = $('.type');
@@ -45,16 +45,7 @@
   }
 
   // Points interactifs sur la porte
-  $$('.hs').forEach(hs => {
-    const b = $('.hs-btn', hs);
-    if (hs.getBoundingClientRect().left > innerWidth * 0.6) hs.classList.add('left');
-    b.addEventListener('click', () => {
-      const open = !hs.classList.contains('open');
-      $$('.hs').forEach(o => { o.classList.remove('open'); $('.hs-btn', o).setAttribute('aria-expanded', 'false'); });
-      hs.classList.toggle('open', open); b.setAttribute('aria-expanded', String(open));
-    });
-  });
-  document.addEventListener('click', ev => { if (!ev.target.closest('.hs')) $$('.hs').forEach(o => o.classList.remove('open')); });
+  funnel();
 
   // Compteurs
   const fmt = (n, dec, sep) => { const s = n.toFixed(dec); const [a, b] = s.split('.'); const g = a.replace(/\B(?=(\d{3})+(?!\d))/g, sep === ',' ? ',' : ' '); return b ? g + sep + b : g; };
@@ -100,12 +91,10 @@
   if (hasGsap && !reduce) {
     gsap.registerPlugin(ScrollTrigger);
     const tl = gsap.timeline({ defaults: { ease: 'power4.out' }, delay: introDelay });
-    tl.from('h1 .w>span', { yPercent: 110, duration: 1.1, stagger: .07 }, .35)
+    tl.from('h1 .l>span', { yPercent: 110, duration: 1.1, stagger: .1 }, .35)
       .from('.lead,.hero-cta,.meta', { y: 24, opacity: 0, duration: .9, stagger: .1 }, .8)
-      .from('.badge', { scale: 0, rotate: -90, duration: 1.1, ease: 'back.out(1.6)' }, 1.1)
-      .from('.door', { y: 60, opacity: 0, duration: 1.2 }, .45)
-      .from('.hs', { scale: 0, opacity: 0, duration: .5, stagger: .12, ease: 'back.out(2)' }, 1.3);
-    gsap.to('.badge', { yPercent: 60, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+      .from('.st', { x: 20, opacity: 0, duration: .8, stagger: .12 }, 1)
+      .from('.hint', { opacity: 0, duration: .8 }, 1.6);
 
     $$('.rv').forEach(el => gsap.to(el, { opacity: 1, y: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 86%' } }));
     // Grands titres : révélation en diagonale
@@ -167,5 +156,95 @@
         status.innerHTML = `${M.err} <a href="mailto:hechem.znetti2004@gmail.com">hechem.znetti2004@gmail.com</a>.`;
       }
     });
+  }
+
+  // L'entonnoir : des visiteurs tombent, se filtrent, ressortent en clients
+  function funnel() {
+    const cv = $('.funnel'); if (!cv || !cv.getContext) return;
+    const ctx = cv.getContext('2d'), hero = cv.closest('.hero');
+    const outs = $$('.st b'), sts = $$('.st');
+    const nf = new Intl.NumberFormat(document.documentElement.lang === 'fr' ? 'fr-FR' : 'en-US');
+    const SIG = '#FFE500';
+    let W = 0, H = 0, G = null, P = [], S = [], count = [0, 0, 0], shown = [-1, -1, -1], mouse = null, run = false, acc = 0, last = 0;
+    const wide = () => innerWidth > 900;
+    function geo() {
+      const dpr = Math.min(devicePixelRatio || 1, 2), r = cv.getBoundingClientRect();
+      W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      G = wide()
+        ? { cx: W * .66, hw: Math.min(W * .17, 270), top: H * .26, mid: H * .5, low: H * .64, neck: H * .74, nw: 9, stem: H * .79, pile: H * .93 }
+        : { cx: W * .5, hw: W * .36, top: H * .1, mid: H * .42, low: H * .58, neck: H * .7, nw: 7, stem: H * .76, pile: H * .97 };
+      S.forEach(placeSq);
+      if (wide()) [G.top, G.mid, G.neck].forEach((y, i) => { const s = sts[i]; if (!s) return; s.style.top = (y - 10) + 'px'; s.style.left = (G.cx + half(y) + 40) + 'px'; s.style.right = 'auto'; });
+      else sts.forEach(s => { s.style.top = s.style.left = s.style.right = ''; });
+    }
+    const half = y => y <= G.top ? G.hw : y >= G.neck ? G.nw : G.hw + (G.nw - G.hw) * ((y - G.top) / (G.neck - G.top));
+    function spawn(x) {
+      const lead = Math.random() < .34, client = lead && Math.random() < .38;
+      P.push({ x: x ?? G.cx + (Math.random() * 2 - 1) * G.hw * .92, y: -8 - Math.random() * 40, vx: (Math.random() - .5) * .4, vy: .6 + Math.random() * 1.2,
+               lead, client, a: 1, die: false, seen: 0 });
+    }
+    function placeSq(q, i) {
+      const n = i ?? S.indexOf(q), cols = wide() ? 16 : 12, sz = 7, gap = 3, row = Math.floor(n / cols), col = n % cols;
+      q.tx = G.cx - (cols * (sz + gap)) / 2 + col * (sz + gap); q.ty = G.pile - (row + 1) * (sz + gap);
+    }
+    function step() {
+      for (const p of P) {
+        p.vy = Math.min(p.vy + .045, 3.2); p.x += p.vx; p.y += p.vy;
+        if (mouse) { const dx = p.x - mouse.x, dy = p.y - mouse.y, d = Math.hypot(dx, dy); if (d < 70 && d > .1) { p.vx += dx / d * .5; p.vy += dy / d * .2; } }
+        p.vx *= .96;
+        if (p.die) { p.a -= .035; p.vx += Math.sign(p.x - G.cx || 1) * .06; continue; }
+        if (p.y > G.top) {
+          if (!p.seen) { p.seen = 1; count[0]++; }
+          const h = half(p.y) - 2, off = p.x - G.cx;
+          if (Math.abs(off) > h) { p.x = G.cx + Math.sign(off) * h; p.vx = -p.vx * .3 - Math.sign(off) * .25; p.vy *= .92; }
+        }
+        if (p.seen === 1 && p.y > G.mid) { p.seen = 2; if (p.lead) count[1]++; else p.die = true; }
+        if (p.seen === 2 && p.y > G.low && !p.client) p.die = true;
+        if (p.y > G.stem && !p.die) {
+          p.a = 0; count[2]++;
+          if (S.length >= (wide() ? 64 : 48)) S.splice(0, S.length);
+          const q = { x: p.x, y: p.y }; S.push(q); placeSq(q, S.length - 1);
+        }
+      }
+      P = P.filter(p => p.a > 0 && p.y < H + 20);
+      for (const q of S) { q.x += (q.tx - q.x) * .14; q.y += (q.ty - q.y) * .14; }
+    }
+    function draw() {
+      ctx.clearRect(0, 0, W, H);
+      const { cx, hw, top, neck, nw, stem } = G;
+      ctx.lineWidth = 1.5; ctx.strokeStyle = 'rgba(255,255,255,.55)';
+      ctx.beginPath(); ctx.moveTo(cx - hw - 26, top); ctx.lineTo(cx - hw, top); ctx.lineTo(cx - nw, neck); ctx.lineTo(cx - nw, stem);
+      ctx.moveTo(cx + hw + 26, top); ctx.lineTo(cx + hw, top); ctx.lineTo(cx + nw, neck); ctx.lineTo(cx + nw, stem); ctx.stroke();
+      ctx.setLineDash([3, 5]); ctx.strokeStyle = 'rgba(255,255,255,.2)'; ctx.lineWidth = 1;
+      [G.mid, G.neck].forEach(y => { ctx.beginPath(); ctx.moveTo(cx - half(y), y); ctx.lineTo(wide() ? cx + half(y) + 34 : cx + half(y), y); ctx.stroke(); });
+      if (wide()) { ctx.beginPath(); ctx.moveTo(cx + hw + 26, top); ctx.lineTo(cx + hw + 34, top); ctx.stroke(); }
+      ctx.setLineDash([]);
+      for (const p of P) {
+        ctx.globalAlpha = Math.max(p.a, 0) * (p.seen >= 2 ? 1 : .7);
+        ctx.fillStyle = p.seen >= 2 && p.client && p.y > G.low ? SIG : '#fff';
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.seen >= 2 ? 2.3 : 1.6, 0, 6.283); ctx.fill();
+      }
+      ctx.globalAlpha = 1; ctx.fillStyle = SIG;
+      for (const q of S) ctx.fillRect(q.x, q.y, 7, 7);
+      count.forEach((n, i) => { if (n !== shown[i] && outs[i]) { outs[i].textContent = nf.format(n); shown[i] = n; } });
+    }
+    function loop(t) {
+      if (!run) return;
+      const dt = Math.min(t - (last || t), 50); last = t;
+      acc += dt * (wide() ? .016 : .011);
+      while (acc > 1) { spawn(); acc--; }
+      step(); draw(); requestAnimationFrame(loop);
+    }
+    geo();
+    addEventListener('resize', () => { geo(); if (!run) draw(); });
+    if (reduce) { for (let i = 0; i < 900; i++) { if (i % 4 === 0) spawn(); step(); } draw(); return; }
+    for (let i = 0; i < 260; i++) { if (i % 4 === 0) spawn(); step(); }
+    cv.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(); mouse = { x: e.clientX - r.left, y: e.clientY - r.top }; });
+    cv.addEventListener('pointerleave', () => { mouse = null; });
+    cv.addEventListener('click', e => { const r = cv.getBoundingClientRect(), x = e.clientX - r.left;
+      const cxl = Math.max(G.cx - G.hw * .9, Math.min(G.cx + G.hw * .9, x)); for (let i = 0; i < 24; i++) spawn(cxl + (Math.random() - .5) * 60); });
+    const start = () => { if (!run) { run = true; last = 0; requestAnimationFrame(loop); } };
+    new IntersectionObserver(([en]) => { if (en.isIntersecting && !document.hidden) start(); else run = false; }).observe(hero);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) run = false; else if (hero.getBoundingClientRect().bottom > 0) start(); });
   }
 })();
