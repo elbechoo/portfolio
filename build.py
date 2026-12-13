@@ -34,28 +34,60 @@ def page(c, base):
     f = c["form"]
     hot = "".join(f'''<div class="hs" style="--x:{x}%;--y:{y}%"><button type="button" class="hs-btn" aria-expanded="false" aria-controls="hs{i}"><span class="sr">{e(c["hot_label"])}</span></button><div class="hs-card" id="hs{i}" role="note"><b>{e(n)}</b><span>{e(t)}</span></div></div>''' for i, ((n, t), (x, y)) in enumerate(zip(H["hot"], [(71, 12), (75, 31), (73, 86)])))
     proof = "".join(f'<li><b class="count" data-to="{e(n)}">{e(n)}</b><span>{e(t)}</span></li>' for n, t in c["proof"])
-    mk = ""
-    for i, p in enumerate(c["marketing"]):
-        mono = lambda n: n.replace(".webp", "-mono.webp")
-        mk += f'''
-    <article class="feat{' feat-dark' if i == 0 else ''}">
-      <div class="feat-in">
-        <div class="feat-txt rv">
-          <p class="feat-tag"><span>M.0{i+1}</span><span>{e(p["year"])}</span></p>
-          <h3>{e(p["name"])}</h3>
-          <p class="feat-q">{e(p["q"])}</p>
-          <p class="feat-did">{e(p["did"])}</p>
-          <div class="feat-price"><b class="count" data-to="{e(p["num"])}">{e(p["num"])}</b><em>{e(p["unit"])}</em><span>{e(p["numlab"])}</span></div>
-          <dl class="spec">{"".join(f'<div><dt>{e(c["steps"][2]) if k == 0 else ""}</dt><dd>{e(o)}</dd></div>' for k, o in enumerate(p["out"]))}</dl>
-          <ul class="stack">{chips(p["stack"])}</ul>
-          <div class="case-links">{links(c, p["links"], "btn " + ("btn-accent" if i == 0 else "btn-ink"))}</div>
-        </div>
-        <figure class="feat-media">
-          <img class="m1" src="{base}assets/img/{mono(p["img"])}" alt="{e(p["alt"])}" loading="lazy" decoding="async" width="1200" height="760">
-          <img class="m2" src="{base}assets/img/{mono(p["img2"])}" alt="" loading="lazy" decoding="async" width="800" height="420">
-        </figure>
-      </div>
-    </article>'''
+    mono = lambda n: n.replace(".webp", "-mono.webp")
+    L = c["lang"] == "fr"
+    p0, p1 = c["marketing"][0], c["marketing"][1]
+    pp = f'''
+  <article class="pp" id="audit">
+    <div class="pp-l rv">
+      <p class="pp-tag"><span>M.01</span><span>{e(p0["year"])}</span></p>
+      <h3>{e(p0["name"])}</h3>
+      <p class="pp-q">{e(p0["q"])}</p>
+      <dl class="spec">{"".join(f'<div><dt>{e(c["steps"][2]) if k == 0 else ""}</dt><dd>{e(o)}</dd></div>' for k, o in enumerate(p0["out"]))}</dl>
+    </div>
+    <figure class="pp-c rv">
+      <img src="{base}assets/img/{mono(p0["img"])}" alt="{e(p0["alt"])}" loading="lazy" width="1200" height="760">
+      <img class="pp-c2" src="{base}assets/img/{mono(p0["img2"])}" alt="" loading="lazy" width="800" height="420">
+      <span class="badge sm" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="ring2" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0"/></defs><text><textPath href="#ring2" textLength="274" lengthAdjust="spacing">{"AUDIT · 50 COMMERCES · SFAX · " if L else "AUDIT · 50 BUSINESSES · SFAX · "}{"AUDIT · 50 COMMERCES · SFAX · " if L else "AUDIT · 50 BUSINESSES · SFAX · "}</textPath></text></svg><b>48</b></span>
+    </figure>
+    <div class="pp-r rv">
+      <div class="pp-price"><b class="count" data-to="{e(p0["num"])}">{e(p0["num"])}</b><em>{e(p0["unit"])}</em></div>
+      <p class="pp-lab">{e(p0["numlab"])}</p>
+      <p class="pp-did">{e(p0["did"])}</p>
+      <p class="pp-k">{"Outils" if L else "Tools"}</p>
+      <ul class="sizes">{chips(p0["stack"])}</ul>
+      <div class="pp-cta">{links(c, p0["links"], "btn btn-ink")}</div>
+    </div>
+  </article>'''
+    banner = f'''
+<section class="banner" id="funnel">
+  <div class="banner-in">
+    <div class="banner-t rv">
+      <p class="pp-tag"><span>M.02</span><span>{e(p1["year"])}</span></p>
+      <h3>{e(p1["name"])}</h3>
+      <p class="pp-q">{e(p1["q"])}</p>
+      <p class="banner-did">{e(p1["did"])}</p>
+      <ul class="banner-k"><li><b>{e(p1["num"])}{e(p1["unit"])}</b><span>{e(p1["numlab"])}</span></li>{"".join(f'<li><span>{e(o)}</span></li>' for o in p1["out"])}</ul>
+      <div class="pp-cta">{links(c, p1["links"], "btn btn-accent")}</div>
+    </div>
+    <figure class="banner-m rv">
+      <img class="b1" src="{base}assets/img/{mono(p1["img"])}" alt="{e(p1["alt"])}" loading="lazy" width="1200" height="790">
+      <img class="b2" src="{base}assets/img/{mono(p1["img2"])}" alt="" loading="lazy" width="1200" height="560">
+    </figure>
+  </div>
+</section>'''
+    offer_img = ["powerbi-vue-ensemble-mono.webp", "modele-tableau-de-bord-mono.webp", "carrousel-apercu-mono.webp"]
+    offer_cat = ["audit", "mesure", "reseaux"]
+    prices = ["Gratuit", "Sur devis", "Sur devis"] if L else ["Free", "Quote", "Quote"]
+    shop = "".join(f'''
+    <article class="item rv" data-cat="{offer_cat[i]}">
+      <a class="item-img" href="#contact" data-topic="{i}"><img src="{base}assets/img/{offer_img[i]}" alt="" loading="lazy" width="900" height="1100"><span class="item-add">{"Demander" if L else "Request"} +</span></a>
+      <div class="item-row"><h3>{e(t)}</h3><b>{prices[i]}</b></div>
+      <p>{e(d)}</p>
+    </article>''' for i, (t, d, _) in enumerate(c["services"]))
+    cats = [("tout", "Tout" if L else "All"), ("audit", "Audit"), ("mesure", "Mesure" if L else "Data"), ("reseaux", "Réseaux sociaux" if L else "Social media")]
+    manif = (f'J\'aide les commerces <img class="pill" src="{base}assets/img/carrousel-apercu-mono.webp" alt=""> à être trouvés en ligne, <img class="pill" src="{base}assets/img/page-inscription-mono.webp" alt=""> à transformer leurs visites en clients, <img class="pill" src="{base}assets/img/powerbi-vue-ensemble-mono.webp" alt=""> et à le prouver, chiffres à l\'appui.' if L else
+             f'I help local businesses <img class="pill" src="{base}assets/img/carrousel-apercu-mono.webp" alt=""> get found online, <img class="pill" src="{base}assets/img/page-inscription-mono.webp" alt=""> turn visits into customers, <img class="pill" src="{base}assets/img/powerbi-vue-ensemble-mono.webp" alt=""> and prove it with numbers.')
     covers = ["retail", "churn", "inet", "f1"]
     data = "".join(f'''
       <article class="prod rv">
@@ -141,33 +173,46 @@ def page(c, base):
   </figure>
 </section>
 
-<section class="proof" aria-label="Chiffres">
-  <ul>{proof}</ul>
+<section class="manif">
+  <p class="manif-lab">{"Marketing digital et data, Sfax" if L else "Digital marketing and data, Sfax"}</p>
+  <p class="manif-t rv">{manif}</p>
+</section>
+
+<section class="shop" id="services">
+  <div class="c-head">
+    <p class="c-lab">Drop 01</p>
+    <h2 class="big scr">{"Les offres" if L else "The offers"}</h2>
+    <p class="c-sub">{e(c["srv_lead"])}</p>
+    <ul class="cats">{"".join(f'<li><button type="button" data-f="{k}"{" class=on" if k == "tout" else ""}>{e(t)}</button></li>' for k, t in cats)}</ul>
+  </div>
+  <div class="items">{shop}
+  </div>
+  <div class="c-more"><a class="btn btn-line" href="#contact" data-topic="0">{e(c["srv_cta"])}{ICON["arrow"]}</a></div>
+</section>
+
+<section class="statement">
+  <h2 class="huge scr">{"Conçu pour les commerces." if L else "Built for local business."}</h2>
+  <p>{"De Sfax et d'ailleurs. Mesuré, pas deviné." if L else "In Sfax and beyond. Measured, not guessed."}</p>
 </section>
 
 <section class="work" id="projets">
-  <div class="head rv">
-    <h2 class="big">{e(c["work_title"])}<sup>06</sup></h2>
-    <p>{e(c["work_lead"])}</p>
+  <div class="c-head">
+    <p class="c-lab">Drop 02</p>
+    <h2 class="big scr">{e(c["work_title"])}</h2>
+    <p class="c-sub">{e(c["work_lead"])}</p>
   </div>
-  <div class="drop rv"><span>Drop 01</span><h3>{e(c["mk_label"])}</h3><span>02</span></div>
+  {pp}
 </section>
-{mk}
+{banner}
 <section class="rotation" aria-label="{e(c["data_label"])}">
-  <div class="rot-head"><h2 class="big scr">{"En rotation." if c["lang"] == "fr" else "In rotation."}</h2>
-    <p>{e(c["data_label"])}<br><span>{"Mes projets data, pour mesurer ce que le marketing rapporte." if c["lang"] == "fr" else "My data projects, to measure what marketing brings in."}</span></p>
-    <div class="rot-ctl"><button type="button" class="rot-prev" aria-label="←">←</button><span class="rot-count">01 / 04</span><button type="button" class="rot-next" aria-label="→">→</button></div></div>
+  <div class="c-head dark">
+    <p class="c-lab">Drop 03</p>
+    <h2 class="big scr">{"En rotation." if L else "In rotation."}</h2>
+    <p class="c-sub">{"Mes projets data, pour mesurer ce que le marketing rapporte." if L else "My data projects, to measure what marketing brings in."}</p>
+  </div>
   <div class="prods">{data}
   </div>
-</section>
-
-<section class="services" id="services">
-  <div class="head rv">
-    <h2 class="big">{e(c["srv_title"])}</h2>
-    <p>{e(c["srv_lead"])}</p>
-  </div>
-  <ul class="srv">{srv}</ul>
-  <div class="srv-cta rv"><a class="btn btn-accent" href="#contact" data-topic="0">{e(c["srv_cta"])}{ICON["arrow"]}</a></div>
+  <div class="rot-ctl"><button type="button" class="rot-prev" aria-label="←">←</button><span class="rot-count">01 / 04</span><button type="button" class="rot-next" aria-label="→">→</button></div>
 </section>
 
 <section class="path" id="parcours">

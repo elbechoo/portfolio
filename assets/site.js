@@ -280,11 +280,19 @@
   const track = $('.rotation .prods'), cnt = $('.rot-count');
   if (track) {
     const cards = $$('.prod', track), n = cards.length;
-    const step = () => cards[0].getBoundingClientRect().width + 22;
+    const step = () => cards[0].offsetWidth + 22;
     $('.rot-next')?.addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
     $('.rot-prev')?.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
-    track.addEventListener('scroll', () => { const i = Math.min(n, Math.round(track.scrollLeft / step()) + 1); if (cnt) cnt.textContent = String(i).padStart(2, '0') + ' / ' + String(n).padStart(2, '0'); }, { passive: true });
+    const upd = () => { const mid = track.getBoundingClientRect().left + track.clientWidth / 2; let best = 0, bd = 1e9; cards.forEach((c, k) => { const r = c.getBoundingClientRect(), d = Math.abs(r.left + r.width / 2 - mid); if (d < bd) { bd = d; best = k; } }); cards.forEach((c, k) => c.classList.toggle('active', k === best)); if (cnt) cnt.textContent = String(best + 1).padStart(2, '0') + ' / ' + String(n).padStart(2, '0'); };
+    track.addEventListener('scroll', upd, { passive: true }); upd();
+    cards.forEach(c => c.addEventListener('click', () => c.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' })));
     track.addEventListener('keydown', e => { if (e.key === 'ArrowRight') track.scrollBy({ left: step(), behavior: 'smooth' }); if (e.key === 'ArrowLeft') track.scrollBy({ left: -step(), behavior: 'smooth' }); });
     track.tabIndex = 0;
   }
+
+  // Filtres de la boutique d'offres
+  $$('.cats button').forEach(b => b.addEventListener('click', () => {
+    $$('.cats button').forEach(x => x.classList.toggle('on', x === b));
+    const f = b.dataset.f; $$('.item').forEach(it => it.classList.toggle('hide', f !== 'tout' && it.dataset.cat !== f));
+  }));
 })();
